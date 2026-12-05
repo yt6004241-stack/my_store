@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نوفا تك – متجر تجريبي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#05080f;--bg2:#0b1220;--ink:#e6f1ff;--mute:#8da2bd;--acc:#22e4ff;--acc2:#8b5cff;--rgb:34,228,255;--line:rgba(34,228,255,.22);--panel:rgba(11,18,32,.72);--on-acc:#031018;--sans:"Cairo","Segoe UI",Tahoma,sans-serif;--mono:"Space Grotesk","Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3fa;--bg2:#dde7f5;--ink:#0b1424;--mute:#51647f;--acc:#0a6cff;--acc2:#6a3df0;--rgb:10,108,255;--line:rgba(10,108,255,.28);--panel:rgba(255,255,255,.78);--on-acc:#fff}}
+:root[data-theme="light"]{--bg:#eef3fa;--bg2:#dde7f5;--ink:#0b1424;--mute:#51647f;--acc:#0a6cff;--acc2:#6a3df0;--rgb:10,108,255;--line:rgba(10,108,255,.28);--panel:rgba(255,255,255,.78);--on-acc:#fff}
+html{color-scheme:dark light;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;opacity:.28;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);mask:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+.orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.28}
+.o1{width:420px;height:420px;background:var(--acc2);top:-120px;left:-100px}
+.o2{width:380px;height:380px;background:var(--acc);bottom:-140px;right:-80px}
+.wrap{position:relative;z-index:1}
+.demo{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on-acc);text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,5vw,64px);background:var(--panel);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:.04em;direction:ltr}
+.logo span{color:var(--acc)}
+.cartbtn{border:1px solid var(--acc);color:var(--acc);padding:6px 18px;border-radius:8px;transition:all .2s}
+.cartbtn:hover{background:var(--acc);color:var(--on-acc);box-shadow:0 0 22px rgba(var(--rgb),.5)}
+.hero{min-height:82vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:32px;padding:56px clamp(16px,5vw,64px)}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--panel);padding:2px 14px;border-radius:99px;color:var(--acc);font-size:14px;margin-bottom:18px}
+.hero h1{font-weight:900;font-size:clamp(42px,7.5vw,92px);line-height:1.15;margin:0 0 18px}
+.hero h1 b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.hero p{max-width:34em;color:var(--mute);font-size:18px;margin:0 0 30px}
+.cta{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on-acc);padding:13px 34px;font-weight:700;border-radius:10px;transition:box-shadow .2s,transform .2s}
+.cta:hover{box-shadow:0 0 30px rgba(var(--rgb),.55);transform:translateY(-2px)}
+.stage{position:relative;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;border:1px dashed var(--line);box-shadow:0 0 80px rgba(var(--rgb),.18) inset}
+.stage svg{width:min(100%,480px);position:relative;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+section{padding:72px clamp(16px,5vw,64px)}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+h2{font-weight:900;font-size:clamp(30px,5vw,48px);margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:5px 18px;border:1px solid var(--line);border-radius:8px;color:var(--mute);background:var(--panel);transition:all .2s}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:var(--acc);box-shadow:0 0 34px rgba(var(--rgb),.22);transform:translateY(-4px)}
+.plate{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(var(--rgb),.16),transparent 65%),var(--bg2)}
+.plate svg{width:82%}
+.card h3{font-weight:700;font-size:20px;margin:10px 4px 0}
+.spec{font-family:var(--mono);font-size:13px;color:var(--mute);margin:0 4px;direction:ltr;text-align:right}
+.row{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 2px}
+.price{font-weight:700;color:var(--acc)}
+.add{border:1px solid var(--acc);color:var(--acc);padding:4px 16px;border-radius:8px;transition:all .2s}
+.add:hover{background:var(--acc);color:var(--on-acc)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0 clamp(16px,5vw,64px) 72px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.feat h4{margin:0 0 4px;font-size:20px;color:var(--acc)}
+.feat p{margin:0;color:var(--mute)}
+footer{padding:32px clamp(16px,5vw,64px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);background:var(--panel)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:8}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--bg);border-right:1px solid var(--acc);z-index:9;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+.drawer.on{transform:none}
+.drawer h3{font-weight:900;font-size:28px;margin:0 0 10px;display:flex;justify-content:space-between}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px}
+.total{display:flex;justify-content:space-between;font-size:20px;padding:18px 0}
+.bank{border:1px solid var(--acc);border-radius:12px;padding:16px;margin-top:16px;background:var(--bg2)}
+.bank dt{color:var(--mute);font-size:13px}
+.bank dd{margin:0 0 10px;font-family:var(--mono);font-size:17px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.note{color:var(--mute);font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stage{order:-1}.stage svg{width:78%}section{padding:52px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dde8"/><stop offset="1" stop-color="#7d8aa0"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3448"/><stop offset="1" stop-color="#0c111c"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e2a4d"/><stop offset=".5" stop-color="#3a1f7a"/><stop offset="1" stop-color="#0aa3c2"/></linearGradient>
+</defs></svg>
+<canvas id="bg" aria-hidden="true"></canvas><div class="grid-bg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<div class="demo">متجر تجريبي للعرض فقط – المنتجات والحساب البنكي وهميان ولا يتم أي دفع حقيقي</div>
+<nav><span class="logo">NOVA<span>.</span>TECH</span><button class="cartbtn" id="open">السلة (<span id="count">0</span>)</button></nav>
+
+<header class="hero">
+<div>
+<span class="tag">إصدارات ٢٠٢٦ متوفرة الآن</span>
+<h1>تقنية تسبق عصرها<b>بين يديك اليوم</b></h1>
+<p>حواسيب وهواتف وسماعات وأجهزة ذكية بأحدث المعالجات، مع ضمان وشحن سريع داخل مصر.</p>
+<button class="cta" onclick="document.getElementById('shop').scrollIntoView()">تسوّق الآن</button>
+</div>
+<div class="stage" id="stage" aria-hidden="true"></div>
+</header>
+
+<section id="shop">
+<div class="head"><h2>أجهزتنا</h2><div class="tabs" id="tabs"></div></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<div class="feat">
+<div><h4>ضمان سنتين</h4><p>استبدال فوري عند أي عيب مصنعي.</p></div>
+<div><h4>شحن خلال ٤٨ ساعة</h4><p>توصيل مؤمَّن لكل المحافظات.</p></div>
+<div><h4>دعم فني مباشر</h4><p>فريق متخصص يرد على أسئلتك.</p></div>
+</div>
+
+<footer><span>نوفا تك © ٢٠٢٦ – عرض تجريبي</span><span>القاهرة</span></footer>
+</div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="سلة التسوق">
+<h3>سلتك <button id="close" aria-label="إغلاق">✕</button></h3>
+<div id="lines"></div>
+<div class="total"><span>الإجمالي</span><strong id="total">0 ج.م</strong></div>
+<button class="cta" id="pay">إتمام الطلب بالتحويل البنكي</button>
+<div class="bank" id="bank" hidden>
+<p style="margin:0 0 10px">حوّل المبلغ إلى الحساب التالي:</p>
+<dl style="margin:0">
+<dt>المستفيد</dt><dd style="font-family:var(--sans)">شركة نوفا تك التجريبية</dd>
+<dt>البنك</dt><dd>Demo Bank</dd>
+<dt>IBAN</dt><dd id="iban">EG00 0000 0000 0000 0000 0000 0000 0</dd>
+<dt>مرجع الطلب</dt><dd id="ref"></dd>
+</dl>
+<button class="add" id="copy">نسخ رقم الحساب</button>
+<p class="note">بيانات وهمية للتجربة، ولن يُحصَّل أي مبلغ.</p>
+</div>
+</aside>
+
+<script>
+var keys="";for(var r=0;r<4;r++)for(var c=0;c<12;c++)keys+='<rect x="'+(24+c*12.6)+'" y="'+(92+r*13)+'" width="10.6" height="10.6" rx="2" fill="url(#gC)" stroke="url(#gA)" stroke-width=".8"/>';
+var I={
+laptop:'<svg viewBox="0 0 200 160"><rect x="34" y="16" width="132" height="92" rx="8" fill="url(#gC)" stroke="url(#gB)" stroke-width="2"/><rect x="40" y="22" width="120" height="80" rx="3" fill="url(#gS)"/><path d="M48 90l24-26 16 16 18-30 30 40z" fill="#fff" opacity=".13"/><circle cx="100" cy="19" r="1.4" fill="#22e4ff"/><path d="M14 118h172l-10 14a8 8 0 01-6 3H30a8 8 0 01-6-3z" fill="url(#gB)"/><rect x="80" y="118" width="40" height="4" rx="2" fill="#5b6679"/></svg>',
+phone:'<svg viewBox="0 0 200 200"><rect x="60" y="10" width="80" height="180" rx="16" fill="url(#gC)" stroke="url(#gB)" stroke-width="2.5"/><rect x="66" y="16" width="68" height="168" rx="11" fill="url(#gS)"/><circle cx="100" cy="27" r="3.6" fill="#05080f"/><path d="M72 150c20-30 40-4 56-40v50H72z" fill="#fff" opacity=".12"/><rect x="82" y="168" width="36" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="140" y="52" width="3" height="22" rx="1.5" fill="url(#gB)"/></svg>',
+head:'<svg viewBox="0 0 200 200"><path d="M42 118V96a58 58 0 01116 0v22" fill="none" stroke="url(#gB)" stroke-width="9" stroke-linecap="round"/><rect x="28" y="108" width="34" height="62" rx="15" fill="url(#gC)" stroke="url(#gA)" stroke-width="2"/><rect x="138" y="108" width="34" height="62" rx="15" fill="url(#gC)" stroke="url(#gA)" stroke-width="2"/><circle cx="45" cy="139" r="6" fill="url(#gA)"/><circle cx="155" cy="139" r="6" fill="url(#gA)"/></svg>',
+watch:'<svg viewBox="0 0 200 200"><rect x="68" y="6" width="64" height="44" rx="8" fill="url(#gC)"/><rect x="68" y="150" width="64" height="44" rx="8" fill="url(#gC)"/><rect x="48" y="44" width="104" height="112" rx="28" fill="url(#gC)" stroke="url(#gB)" stroke-width="3"/><rect x="55" y="51" width="90" height="98" rx="22" fill="url(#gS)"/><circle cx="100" cy="100" r="30" fill="none" stroke="#22e4ff" stroke-width="5" stroke-dasharray="130 60" stroke-linecap="round"/><path d="M100 100V82M100 100l12 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="152" y="78" width="6" height="22" rx="3" fill="url(#gB)"/></svg>',
+drone:'<svg viewBox="0 0 200 200"><path d="M100 100L40 50M100 100l60-50M100 100L40 150M100 100l60 50" stroke="url(#gB)" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="url(#gA)" stroke-width="2"><ellipse cx="38" cy="46" rx="26" ry="7"/><ellipse cx="162" cy="46" rx="26" ry="7"/><ellipse cx="38" cy="154" rx="26" ry="7"/><ellipse cx="162" cy="154" rx="26" ry="7"/></g><g fill="#2b3448"><circle cx="38" cy="50" r="6"/><circle cx="162" cy="50" r="6"/><circle cx="38" cy="150" r="6"/><circle cx="162" cy="150" r="6"/></g><rect x="76" y="82" width="48" height="38" rx="14" fill="url(#gC)" stroke="url(#gB)" stroke-width="2"/><circle cx="100" cy="125" r="9" fill="#05080f" stroke="url(#gA)" stroke-width="2"/><circle cx="100" cy="125" r="3" fill="#22e4ff"/></svg>',
+key:'<svg viewBox="0 0 200 160"><rect x="10" y="54" width="180" height="84" rx="10" fill="url(#gC)" stroke="url(#gB)" stroke-width="2"/><g transform="translate(-6 -2)">'+keys+'</g><rect x="60" y="62" width="80" height="8" rx="3" fill="url(#gA)" opacity=".8"/></svg>'};
+var P=[
+{n:"لابتوب أوريون X15",c:"حواسيب",s:"Core Ultra 9 · 32GB · RTX",p:62900,i:"laptop"},
+{n:"هاتف نوفا ١٢ برو",c:"هواتف",s:"6.8″ OLED · 256GB · 5G",p:38500,i:"phone"},
+{n:"سماعة سونار ANC",c:"صوتيات",s:"ANC · 40h · Bluetooth 5.4",p:9800,i:"head"},
+{n:"ساعة بالس ٥",c:"ملحقات",s:"AMOLED · GPS · 7 Days",p:12400,i:"watch"},
+{n:"درون سكاي 4K",c:"ملحقات",s:"4K/60 · 34 min · 10 km",p:27300,i:"drone"},
+{n:"كيبورد فلوكس",c:"حواسيب",s:"Mechanical · RGB · Hot-swap",p:4600,i:"key"}];
+var cats=["الكل","حواسيب","هواتف","صوتيات","ملحقات"],cur="الكل",cart={};
+var fmt=function(n){return n.toLocaleString("ar-EG")+" ج.م"};
+document.getElementById("stage").innerHTML=I.laptop;
+function tabs(){var t=document.getElementById("tabs");t.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=function(){cur=c;tabs();grid()};t.appendChild(b)})}
+function grid(){var g=document.getElementById("grid");g.innerHTML="";P.forEach(function(x,k){if(cur!=="الكل"&&x.c!==cur)return;var d=document.createElement("article");d.className="card";d.innerHTML='<div class="plate">'+I[x.i]+'</div><h3>'+x.n+'</h3><p class="spec">'+x.s+'</p><div class="row"><span class="price">'+fmt(x.p)+'</span></div>';var b=document.createElement("button");b.className="add";b.textContent="أضف للسلة";b.onclick=function(){cart[k]=(cart[k]||0)+1;draw();show(true)};d.querySelector(".row").appendChild(b);g.appendChild(d)})}
+function draw(){var L=document.getElementById("lines");L.innerHTML="";var t=0,n=0;Object.keys(cart).forEach(function(k){var x=P[k],q=cart[k];t+=x.p*q;n+=q;var r=document.createElement("div");r.className="line";r.innerHTML='<strong>'+x.n+'</strong><span>'+fmt(x.p*q)+'</span>';var qd=document.createElement("div");qd.className="qty";var m=document.createElement("button");m.textContent="−";m.setAttribute("aria-label","إنقاص");m.onclick=function(){cart[k]--;if(!cart[k])delete cart[k];draw()};var pl=document.createElement("button");pl.textContent="+";pl.setAttribute("aria-label","زيادة");pl.onclick=function(){cart[k]++;draw()};var s=document.createElement("span");s.textContent=q;qd.append(m,s,pl);r.appendChild(qd);L.appendChild(r)});
+if(!n)L.innerHTML='<p class="note">سلتك فارغة. اختر جهازاً من القائمة.</p>';
+document.getElementById("count").textContent=n;document.getElementById("total").textContent=fmt(t);document.getElementById("bank").hidden=true}
+function show(on){document.getElementById("drawer").classList.toggle("on",on);document.getElementById("veil").classList.toggle("on",on)}
+document.getElementById("open").onclick=function(){show(true)};
+document.getElementById("close").onclick=function(){show(false)};
+document.getElementById("veil").onclick=function(){show(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});
+document.getElementById("pay").onclick=function(){if(!Object.keys(cart).length)return;document.getElementById("ref").textContent="NT-"+Math.floor(100000+Math.random()*900000);document.getElementById("bank").hidden=false};
+document.getElementById("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText(document.getElementById("iban").textContent.replace(/\s/g,"")).then(function(){b.textContent="تم النسخ"},function(){b.textContent="انسخه يدوياً"})}catch(e){b.textContent="انسخه يدوياً"}};
+tabs();grid();draw();
+
+/* animated network background */
+(function(){
+var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,N=[],dpr=Math.min(window.devicePixelRatio||1,2);
+var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(90,Math.floor(W*H/15000));N=[];for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+function frame(){var rgb=getComputedStyle(document.documentElement).getPropertyValue("--rgb").trim()||"34,228,255";cx.clearRect(0,0,W,H);
+for(var i=0;i<N.length;i++){var a=N[i];if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+for(var j=i+1;j<N.length;j++){var b=N[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<19600){cx.strokeStyle="rgba("+rgb+","+(.5*(1-d/19600))+")";cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+cx.fillStyle="rgba("+rgb+",.85)";cx.beginPath();cx.arc(a.x,a.y,1.7,0,6.283);cx.fill()}
+if(!still)requestAnimationFrame(frame)}
+size();frame();addEventListener("resize",function(){size();if(still)frame()});
+})();
+</script>
+</body>
+</html>
